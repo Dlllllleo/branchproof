@@ -1,0 +1,7 @@
+{
+  "model": "qwen-7b",
+  "grammar": true,
+  "seed": 20261213,
+  "per_family": 12,
+  "tasks_sha256": "dc464c0d48e5846b3e7ff10d24354069589680c647d315046595392ad6e3d03f"
+}

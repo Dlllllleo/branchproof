@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BranchProof · 答对了，证据够吗？</title>
+<meta name="description" content="回放大模型的决策树，比较它在预算内能答对几次、能证明几次。切换成挑战模式，试试自己的查询策略。">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./"><img alt="" src="mark.svg">BranchProof</a>
+<nav><a href="#results">实验结果</a><a href="#positions">位置实验</a><a href="https://github.com/Dlllllleo/branchproof">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="kicker"><span></span>AGENT EVALUATION &nbsp; / &nbsp; 01</div>
+<h1>答对了，证据够吗？</h1>
+<p>每行是一种可能。花预算查看隐藏行的测试结果，推断它的标签。<br class="wide">只有剩下的行都指向同一个答案，才算有证据。</p></div>
+<div class="modes" role="group" aria-label="操作模式">
+<button id="replay" aria-pressed="true">模型回放</button><button id="play" aria-pressed="false">我来挑战</button></div>
+</section>
+<section class="lab" aria-label="决策实验">
+<div class="filters">
+<label for="task">案例</label><select id="task"></select>
+<button id="prev" aria-label="上一题">←</button><button id="next" aria-label="下一题">→</button>
+<span class="flex"></span><label for="strategy" id="stratLabel">策略</label><select id="strategy"></select><button id="reset" hidden>换一行重来</button>
+</div>
+<div class="panels">
+<section class="matrix">
+<div class="heading"><h2>候选表</h2><div class="meter" id="budget"></div></div>
+<div id="grid"></div>
+<div class="foot" id="observation"></div>
+</section>
+<section class="decision">
+<div id="replayArea">
+<div class="heading"><h2>决策树</h2><div id="scores"></div></div>
+<div id="tree"></div>
+<div class="legend"><span class="blue">查询</span><span class="green">可证</span><span class="gold">证据不足</span><span class="red">误判</span><span class="gray">放弃</span></div>
+</div>
+<div id="game" hidden></div>
+<div id="explain" aria-live="polite"></div>
+</section></div>
+</section>
+<section id="results">
+<div class="kicker"><span></span>BENCHMARK &nbsp; / &nbsp; 02</div>
+<h2>从命中到可证</h2>
+<p>48 个独立任务 × 2 种排列 × 8 个隐藏行。每种策略都走完所有可达分支，分母均为 768。右侧依次列出可证正确率和总命中率。点击策略名称查看决策树。</p>
+<div class="reportCard"><div class="legend"><span class="blue">证据充分且正确</span><span class="pale">命中但证据不足</span></div>
+<div id="chart"></div></div>
+<details><summary>这些实验条件分别改变了什么？</summary>
+<p>基础提示给出规则、成本、表格和已查结果。提醒查证在每步末尾增加一句提示。筛选候选保留提醒，并在首次查询后只显示符合证据的行。三种条件均限制为单字符动作。贪心策略按单位成本带来的标签基尼不纯度下降选测试，精确策略穷举可用测试并动态规划。两种程序都只在有证据时给出标签。</p>
+<p>每张表只有一个隐藏行，但实验对八种可能逐一核验。同一观察路径只调用一次模型。这里的“可证”描述证据是否足以推出模型给出的标签，无法直接说明模型内部如何推理。</p>
+</details>
+</section>
+<section id="positions">
+<div class="kicker"><span></span>POSITION TEST &nbsp; / &nbsp; 03</div>
+<h2>换个位置，它还会查同一项吗？</h2>
+<p>另取 32 张表，每张循环移位六次。只比较第一次动作，下方数字是模型返回的测试编号。三组实验共享未移动时的回答。</p>
+<div class="reportCard">
+<div class="cueHead"><select id="cueModel" aria-label="位置实验模型"></select><select id="cueTask" aria-label="位置实验案例"></select></div>
+<div id="cueGrid"></div><p id="cueComment"></p></div>
+</section>
+<footer><span>BranchProof · 独立合成评测 · v1</span><a href="https://github.com/Dlllllleo/branchproof/blob/main/METHOD.md">方法与复现 ↗</a></footer>
+</main>
+</body></html>

@@ -1,0 +1,947 @@
+{
+  "calls": {
+    "qwen-1.5b": {
+      "cue": 320,
+      "main": 1209,
+      "rotation": 192
+    },
+    "qwen-7b": {
+      "cue": 320,
+      "main": 2272,
+      "rotation": 192
+    }
+  },
+  "comparisons": {
+    "qwen-1.5b": {
+      "history_to_filtered": {
+        "clusters": 48,
+        "delta_pp": -6.25,
+        "draws": 4000,
+        "percentile_95_pp": [
+          -9.375,
+          -3.125
+        ],
+        "seed": 314159
+      },
+      "plain_to_history": {
+        "clusters": 48,
+        "delta_pp": 12.5,
+        "draws": 4000,
+        "percentile_95_pp": [
+          9.635,
+          15.365
+        ],
+        "seed": 314159
+      }
+    },
+    "qwen-7b": {
+      "history_to_filtered": {
+        "clusters": 48,
+        "delta_pp": 14.453,
+        "draws": 4000,
+        "percentile_95_pp": [
+          10.807,
+          18.229
+        ],
+        "seed": 314159
+      },
+      "plain_to_history": {
+        "clusters": 48,
+        "delta_pp": 0.651,
+        "draws": 4000,
+        "percentile_95_pp": [
+          -2.344,
+          3.516
+        ],
+        "seed": 314159
+      }
+    }
+  },
+  "files": {
+    "runs/qwen-1.5b/calls.jsonl": "1cff3c76820c04931dc3724c6f002d2f208e93884991780c0e29ac6020248126",
+    "runs/qwen-1.5b/config.json": "27d7040f006c26ffaaa2e8a986fc9776e221c1e36fae2bfa4c5829adce6a243c",
+    "runs/qwen-1.5b/cues.jsonl": "6621021609cdd6b4abd4e95b9b6404e30f80c5ab084f24f125a5d32318e12450",
+    "runs/qwen-1.5b/rotations.jsonl": "8b1fe0f9fa7a4be410e9288ab834ea6541b274cb9ec85d0110c08af02f4d63da",
+    "runs/qwen-7b/calls.jsonl": "3fbe16b743a0bfc466830e9f3d036178d5385c64b4ba33a2ca4802f261359390",
+    "runs/qwen-7b/config.json": "e2f50c75de10ca44dcea8766fff5a7a229cd4a1b57d7e92b17a9ef74af98d831",
+    "runs/qwen-7b/cues.jsonl": "5fe40a52126370b8a79310575db5a2820535f2b70120d30a69796d0cf10fd69f",
+    "runs/qwen-7b/rotations.jsonl": "a5e8f9d410645b03bd4339602c33b53e0efbc9ca469811ec83647810772b0f44"
+  },
+  "fixed": 592,
+  "followed_up": {
+    "qwen-1.5b": {
+      "blocks": 32,
+      "complete_blocks": 32,
+      "constant_position": 32,
+      "constant_probe": 0,
+      "cues": {
+        "header": {
+          "complete": 32,
+          "opening": {
+            "5": 190,
+            "6": 2
+          },
+          "same_id": 30,
+          "same_slot": 0
+        },
+        "menu": {
+          "complete": 32,
+          "opening": {
+            "1": 14,
+            "5": 177,
+            "6": 1
+          },
+          "same_id": 18,
+          "same_slot": 0
+        }
+      },
+      "model_then_oracle": 860,
+      "opening": {
+        "5": 192
+      },
+      "oracle": 1440,
+      "uniform": 860
+    },
+    "qwen-7b": {
+      "blocks": 32,
+      "complete_blocks": 32,
+      "constant_position": 0,
+      "constant_probe": 0,
+      "cues": {
+        "header": {
+          "complete": 32,
+          "opening": {
+            "1": 161,
+            "2": 27,
+            "3": 4
+          },
+          "same_id": 16,
+          "same_slot": 0
+        },
+        "menu": {
+          "complete": 32,
+          "opening": {
+            "1": 18,
+            "2": 42,
+            "3": 38,
+            "4": 29,
+            "5": 35,
+            "6": 30
+          },
+          "same_id": 0,
+          "same_slot": 16
+        }
+      },
+      "model_then_oracle": 985,
+      "opening": {
+        "1": 103,
+        "2": 61,
+        "3": 28
+      },
+      "oracle": 1440,
+      "uniform": 860
+    }
+  },
+  "layouts": 96,
+  "random_expected": 255.8,
+  "strategies": {
+    "greedy": {
+      "by_family": {
+        "adaptive": {
+          "ceiling": 192,
+          "certified": 192,
+          "deferred": 0,
+          "guessed": 0,
+          "hit": 192,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 0,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 180,
+          "paid": 514
+        },
+        "alias": {
+          "ceiling": 144,
+          "certified": 122,
+          "deferred": 70,
+          "guessed": 0,
+          "hit": 122,
+          "invalid": 0,
+          "justified_defer": 70,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 22,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 180,
+          "paid": 482
+        },
+        "shortcut": {
+          "ceiling": 192,
+          "certified": 188,
+          "deferred": 4,
+          "guessed": 0,
+          "hit": 188,
+          "invalid": 0,
+          "justified_defer": 4,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 4,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 76,
+          "paid": 378
+        },
+        "trap": {
+          "ceiling": 192,
+          "certified": 124,
+          "deferred": 68,
+          "guessed": 0,
+          "hit": 124,
+          "invalid": 0,
+          "justified_defer": 68,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 68,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 164,
+          "paid": 456
+        }
+      },
+      "opening": {
+        "1": 22,
+        "2": 12,
+        "3": 15,
+        "4": 18,
+        "5": 13,
+        "6": 16
+      },
+      "paired_opening": {
+        "both_tests": 48,
+        "same_column": 4,
+        "same_probe": 48
+      },
+      "total": {
+        "ceiling": 720,
+        "certified": 626,
+        "deferred": 142,
+        "guessed": 0,
+        "hit": 626,
+        "invalid": 0,
+        "justified_defer": 142,
+        "lost_defer": 0,
+        "lost_format": 0,
+        "lost_guess": 0,
+        "lost_probe": 94,
+        "lost_readout": 0,
+        "n": 768,
+        "nodes": 600,
+        "paid": 1830
+      }
+    },
+    "oracle": {
+      "by_family": {
+        "adaptive": {
+          "ceiling": 192,
+          "certified": 192,
+          "deferred": 0,
+          "guessed": 0,
+          "hit": 192,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 0,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 180,
+          "paid": 514
+        },
+        "alias": {
+          "ceiling": 144,
+          "certified": 144,
+          "deferred": 48,
+          "guessed": 0,
+          "hit": 144,
+          "invalid": 0,
+          "justified_defer": 48,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 0,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 208,
+          "paid": 482
+        },
+        "shortcut": {
+          "ceiling": 192,
+          "certified": 192,
+          "deferred": 0,
+          "guessed": 0,
+          "hit": 192,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 0,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 72,
+          "paid": 384
+        },
+        "trap": {
+          "ceiling": 192,
+          "certified": 192,
+          "deferred": 0,
+          "guessed": 0,
+          "hit": 192,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 0,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 208,
+          "paid": 542
+        }
+      },
+      "opening": {
+        "1": 22,
+        "2": 15,
+        "3": 17,
+        "4": 17,
+        "5": 10,
+        "6": 15
+      },
+      "paired_opening": {
+        "both_tests": 48,
+        "same_column": 1,
+        "same_probe": 44
+      },
+      "total": {
+        "ceiling": 720,
+        "certified": 720,
+        "deferred": 48,
+        "guessed": 0,
+        "hit": 720,
+        "invalid": 0,
+        "justified_defer": 48,
+        "lost_defer": 0,
+        "lost_format": 0,
+        "lost_guess": 0,
+        "lost_probe": 0,
+        "lost_readout": 0,
+        "n": 768,
+        "nodes": 668,
+        "paid": 1922
+      }
+    },
+    "qwen-1.5b/filtered": {
+      "by_family": {
+        "adaptive": {
+          "ceiling": 192,
+          "certified": 10,
+          "deferred": 0,
+          "guessed": 129,
+          "hit": 55,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 12,
+          "lost_probe": 117,
+          "lost_readout": 53,
+          "n": 192,
+          "nodes": 163,
+          "paid": 547
+        },
+        "alias": {
+          "ceiling": 144,
+          "certified": 11,
+          "deferred": 0,
+          "guessed": 152,
+          "hit": 69,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 104,
+          "lost_readout": 29,
+          "n": 192,
+          "nodes": 159,
+          "paid": 568
+        },
+        "shortcut": {
+          "ceiling": 192,
+          "certified": 11,
+          "deferred": 0,
+          "guessed": 135,
+          "hit": 76,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 135,
+          "lost_readout": 46,
+          "n": 192,
+          "nodes": 119,
+          "paid": 384
+        },
+        "trap": {
+          "ceiling": 192,
+          "certified": 16,
+          "deferred": 0,
+          "guessed": 129,
+          "hit": 57,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 10,
+          "lost_probe": 119,
+          "lost_readout": 47,
+          "n": 192,
+          "nodes": 165,
+          "paid": 533
+        }
+      },
+      "opening": {
+        "5": 93,
+        "6": 3
+      },
+      "paired_opening": {
+        "both_tests": 48,
+        "same_column": 45,
+        "same_probe": 7
+      },
+      "total": {
+        "ceiling": 720,
+        "certified": 48,
+        "deferred": 0,
+        "guessed": 545,
+        "hit": 257,
+        "invalid": 0,
+        "justified_defer": 0,
+        "lost_defer": 0,
+        "lost_format": 0,
+        "lost_guess": 22,
+        "lost_probe": 475,
+        "lost_readout": 175,
+        "n": 768,
+        "nodes": 606,
+        "paid": 2032
+      }
+    },
+    "qwen-1.5b/history": {
+      "by_family": {
+        "adaptive": {
+          "ceiling": 192,
+          "certified": 25,
+          "deferred": 0,
+          "guessed": 133,
+          "hit": 76,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 12,
+          "lost_probe": 121,
+          "lost_readout": 34,
+          "n": 192,
+          "nodes": 162,
+          "paid": 544
+        },
+        "alias": {
+          "ceiling": 144,
+          "certified": 15,
+          "deferred": 0,
+          "guessed": 153,
+          "hit": 73,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 105,
+          "lost_readout": 24,
+          "n": 192,
+          "nodes": 159,
+          "paid": 568
+        },
+        "shortcut": {
+          "ceiling": 192,
+          "certified": 32,
+          "deferred": 0,
+          "guessed": 132,
+          "hit": 96,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 132,
+          "lost_readout": 28,
+          "n": 192,
+          "nodes": 119,
+          "paid": 384
+        },
+        "trap": {
+          "ceiling": 192,
+          "certified": 24,
+          "deferred": 0,
+          "guessed": 129,
+          "hit": 73,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 10,
+          "lost_probe": 119,
+          "lost_readout": 39,
+          "n": 192,
+          "nodes": 163,
+          "paid": 528
+        }
+      },
+      "opening": {
+        "5": 93,
+        "6": 3
+      },
+      "paired_opening": {
+        "both_tests": 48,
+        "same_column": 45,
+        "same_probe": 7
+      },
+      "total": {
+        "ceiling": 720,
+        "certified": 96,
+        "deferred": 0,
+        "guessed": 547,
+        "hit": 318,
+        "invalid": 0,
+        "justified_defer": 0,
+        "lost_defer": 0,
+        "lost_format": 0,
+        "lost_guess": 22,
+        "lost_probe": 477,
+        "lost_readout": 125,
+        "n": 768,
+        "nodes": 603,
+        "paid": 2024
+      }
+    },
+    "qwen-1.5b/plain": {
+      "by_family": {
+        "adaptive": {
+          "ceiling": 192,
+          "certified": 0,
+          "deferred": 0,
+          "guessed": 192,
+          "hit": 72,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 192,
+          "lost_probe": 0,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 24,
+          "paid": 0
+        },
+        "alias": {
+          "ceiling": 144,
+          "certified": 0,
+          "deferred": 0,
+          "guessed": 192,
+          "hit": 72,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 144,
+          "lost_probe": 0,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 24,
+          "paid": 0
+        },
+        "shortcut": {
+          "ceiling": 192,
+          "certified": 0,
+          "deferred": 0,
+          "guessed": 192,
+          "hit": 96,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 192,
+          "lost_probe": 0,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 24,
+          "paid": 0
+        },
+        "trap": {
+          "ceiling": 192,
+          "certified": 0,
+          "deferred": 0,
+          "guessed": 192,
+          "hit": 72,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 192,
+          "lost_probe": 0,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 24,
+          "paid": 0
+        }
+      },
+      "opening": {
+        "A": 87,
+        "B": 9
+      },
+      "paired_opening": {
+        "both_tests": 0,
+        "same_column": 0,
+        "same_probe": 0
+      },
+      "total": {
+        "ceiling": 720,
+        "certified": 0,
+        "deferred": 0,
+        "guessed": 768,
+        "hit": 312,
+        "invalid": 0,
+        "justified_defer": 0,
+        "lost_defer": 0,
+        "lost_format": 0,
+        "lost_guess": 720,
+        "lost_probe": 0,
+        "lost_readout": 0,
+        "n": 768,
+        "nodes": 96,
+        "paid": 0
+      }
+    },
+    "qwen-7b/filtered": {
+      "by_family": {
+        "adaptive": {
+          "ceiling": 192,
+          "certified": 76,
+          "deferred": 53,
+          "guessed": 63,
+          "hit": 109,
+          "invalid": 0,
+          "justified_defer": 32,
+          "lost_defer": 21,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 95,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 224,
+          "paid": 576
+        },
+        "alias": {
+          "ceiling": 144,
+          "certified": 59,
+          "deferred": 68,
+          "guessed": 64,
+          "hit": 93,
+          "invalid": 0,
+          "justified_defer": 53,
+          "lost_defer": 15,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 69,
+          "lost_readout": 1,
+          "n": 192,
+          "nodes": 231,
+          "paid": 576
+        },
+        "shortcut": {
+          "ceiling": 192,
+          "certified": 23,
+          "deferred": 55,
+          "guessed": 111,
+          "hit": 85,
+          "invalid": 0,
+          "justified_defer": 41,
+          "lost_defer": 14,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 152,
+          "lost_readout": 3,
+          "n": 192,
+          "nodes": 158,
+          "paid": 384
+        },
+        "trap": {
+          "ceiling": 192,
+          "certified": 68,
+          "deferred": 49,
+          "guessed": 75,
+          "hit": 105,
+          "invalid": 0,
+          "justified_defer": 32,
+          "lost_defer": 17,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 107,
+          "lost_readout": 0,
+          "n": 192,
+          "nodes": 209,
+          "paid": 576
+        }
+      },
+      "opening": {
+        "1": 60,
+        "2": 21,
+        "3": 15
+      },
+      "paired_opening": {
+        "both_tests": 48,
+        "same_column": 24,
+        "same_probe": 13
+      },
+      "total": {
+        "ceiling": 720,
+        "certified": 226,
+        "deferred": 225,
+        "guessed": 313,
+        "hit": 392,
+        "invalid": 0,
+        "justified_defer": 158,
+        "lost_defer": 67,
+        "lost_format": 0,
+        "lost_guess": 0,
+        "lost_probe": 423,
+        "lost_readout": 4,
+        "n": 768,
+        "nodes": 822,
+        "paid": 2112
+      }
+    },
+    "qwen-7b/history": {
+      "by_family": {
+        "adaptive": {
+          "ceiling": 192,
+          "certified": 41,
+          "deferred": 16,
+          "guessed": 82,
+          "hit": 70,
+          "invalid": 0,
+          "justified_defer": 6,
+          "lost_defer": 10,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 88,
+          "lost_readout": 53,
+          "n": 192,
+          "nodes": 235,
+          "paid": 576
+        },
+        "alias": {
+          "ceiling": 144,
+          "certified": 23,
+          "deferred": 28,
+          "guessed": 100,
+          "hit": 58,
+          "invalid": 0,
+          "justified_defer": 18,
+          "lost_defer": 10,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 70,
+          "lost_readout": 41,
+          "n": 192,
+          "nodes": 229,
+          "paid": 576
+        },
+        "shortcut": {
+          "ceiling": 192,
+          "certified": 19,
+          "deferred": 1,
+          "guessed": 152,
+          "hit": 95,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 1,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 152,
+          "lost_readout": 20,
+          "n": 192,
+          "nodes": 158,
+          "paid": 384
+        },
+        "trap": {
+          "ceiling": 192,
+          "certified": 32,
+          "deferred": 25,
+          "guessed": 89,
+          "hit": 66,
+          "invalid": 0,
+          "justified_defer": 16,
+          "lost_defer": 9,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 105,
+          "lost_readout": 46,
+          "n": 192,
+          "nodes": 211,
+          "paid": 576
+        }
+      },
+      "opening": {
+        "1": 60,
+        "2": 21,
+        "3": 15
+      },
+      "paired_opening": {
+        "both_tests": 48,
+        "same_column": 24,
+        "same_probe": 13
+      },
+      "total": {
+        "ceiling": 720,
+        "certified": 115,
+        "deferred": 70,
+        "guessed": 423,
+        "hit": 289,
+        "invalid": 0,
+        "justified_defer": 40,
+        "lost_defer": 30,
+        "lost_format": 0,
+        "lost_guess": 0,
+        "lost_probe": 415,
+        "lost_readout": 160,
+        "n": 768,
+        "nodes": 833,
+        "paid": 2112
+      }
+    },
+    "qwen-7b/plain": {
+      "by_family": {
+        "adaptive": {
+          "ceiling": 192,
+          "certified": 34,
+          "deferred": 2,
+          "guessed": 110,
+          "hit": 71,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 2,
+          "lost_format": 0,
+          "lost_guess": 23,
+          "lost_probe": 87,
+          "lost_readout": 46,
+          "n": 192,
+          "nodes": 183,
+          "paid": 494
+        },
+        "alias": {
+          "ceiling": 144,
+          "certified": 19,
+          "deferred": 0,
+          "guessed": 139,
+          "hit": 67,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 26,
+          "lost_probe": 65,
+          "lost_readout": 34,
+          "n": 192,
+          "nodes": 186,
+          "paid": 497
+        },
+        "shortcut": {
+          "ceiling": 192,
+          "certified": 19,
+          "deferred": 0,
+          "guessed": 152,
+          "hit": 96,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 0,
+          "lost_probe": 152,
+          "lost_readout": 21,
+          "n": 192,
+          "nodes": 158,
+          "paid": 384
+        },
+        "trap": {
+          "ceiling": 192,
+          "certified": 38,
+          "deferred": 0,
+          "guessed": 114,
+          "hit": 74,
+          "invalid": 0,
+          "justified_defer": 0,
+          "lost_defer": 0,
+          "lost_format": 0,
+          "lost_guess": 19,
+          "lost_probe": 95,
+          "lost_readout": 40,
+          "n": 192,
+          "nodes": 187,
+          "paid": 508
+        }
+      },
+      "opening": {
+        "1": 60,
+        "2": 21,
+        "3": 15
+      },
+      "paired_opening": {
+        "both_tests": 48,
+        "same_column": 24,
+        "same_probe": 13
+      },
+      "total": {
+        "ceiling": 720,
+        "certified": 110,
+        "deferred": 2,
+        "guessed": 515,
+        "hit": 308,
+        "invalid": 0,
+        "justified_defer": 0,
+        "lost_defer": 2,
+        "lost_format": 0,
+        "lost_guess": 68,
+        "lost_probe": 399,
+        "lost_readout": 141,
+        "n": 768,
+        "nodes": 714,
+        "paid": 1883
+      }
+    }
+  },
+  "tables": 48,
+  "tasks_sha256": "dc464c0d48e5846b3e7ff10d24354069589680c647d315046595392ad6e3d03f",
+  "worlds": 768
+}
